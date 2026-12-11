@@ -24,17 +24,15 @@ function App() {
     };
   }, []);
 
-  // Apply mute to all media elements whenever setting changes
+  // Apply mute to all media elements whenever settings change
   useEffect(() => {
-  // sync SFX mute
-  SFX.setMuted(!!muteAudio);
+    SFX.setMuted(!!muteAudio);
     const applyMute = () => {
       document.querySelectorAll('audio, video').forEach((el) => {
         try { el.muted = !!muteAudio; } catch {}
       });
     };
     applyMute();
-    // Observe new media nodes being added
     const obs = new MutationObserver(applyMute);
     obs.observe(document.body, { childList: true, subtree: true });
     return () => obs.disconnect();
@@ -50,7 +48,7 @@ function App() {
     };
   }, []);
 
-  // Prime/resume WebAudio on first user gesture so sounds can play on hover
+  // Prime/resume WebAudio on first user gesture
   useEffect(() => {
     const onFirst = () => {
       SFX.resume();
@@ -59,7 +57,7 @@ function App() {
       window.removeEventListener('touchstart', onFirst, true);
       window.removeEventListener('keydown', onFirst, true);
     };
-    // Capture phase to catch earliest gesture
+    // Capture phase to set up audio
     window.addEventListener('pointerdown', onFirst, true);
     window.addEventListener('mousedown', onFirst, true);
     window.addEventListener('touchstart', onFirst, true);
@@ -72,21 +70,19 @@ function App() {
     };
   }, []);
 
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
   return (
-    <Router basename={process.env.PUBLIC_URL}> {/* Ensures routes work when deployed under /game-portfolio */}
-      {/* Keep navigation outside transformed container so it's truly fixed to viewport */}
+    <Router basename={basename || '/'}>
       <Navigation />
-  {/* DOM-based retro cursor to prevent flicker */}
-  <CustomCursor />
+      <CustomCursor />
       <div className='portfolio-container'>
-        {/* Online/Offline toast */}
         <div className={`net-toast ${online ? 'online' : 'offline'}`} role="status" aria-live="polite">
           {online ? 'Online' : 'Offline mode: some features may be limited'}
         </div>
         <Routes>
           <Route path='/' element={<Home />} />
           <Route path='/contact' element={<Contact />} />
-          {/* Fallback to home for unknown paths (helps on gh-pages refresh) */}
           <Route path='*' element={<Home />} />
         </Routes>
       </div>

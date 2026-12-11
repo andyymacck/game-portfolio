@@ -16,6 +16,7 @@ node_modules
 
 # Do not commit build artifacts
 build/
+dist/
 
 # Large files
 public/unity/*.rar

@@ -1,8 +1,6 @@
-// Helper to reference files you drop into /public with simple paths
-// Usage: pub('my-image.jpg') -> '/<basename>/my-image.jpg' in build
+// Helper to reference files in /public using Vite's deployment base
 export const pub = (relPath = '') => {
-  const base = process.env.PUBLIC_URL || '';
-  // ensure single slash join
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const clean = String(relPath).replace(/^\/+/, '');
   return `${base}/${clean}`;
 };

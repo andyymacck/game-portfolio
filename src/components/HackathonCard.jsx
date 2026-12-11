@@ -75,7 +75,6 @@ const HackathonCard = () => {
   };
 
   console.log('Hackathon image path:', assets.hackathon.image); // Debug log
-  console.log('Process.env.PUBLIC_URL:', process.env.PUBLIC_URL); // Debug log
 
   return (
     <div className="awards-card hackathon-card">
@@ -97,12 +96,12 @@ const HackathonCard = () => {
             {jam.image && (
               <div className="hackathon-image-wrapper">
                 <img
-                  src={`${process.env.PUBLIC_URL}/toyz-cars.jpg`}
+                  src={assets.hackathon.image}
                   alt={jam.title}
                   onError={(e) => {
                     console.log('Primary image failed, trying fallback...');
                     if (e.target.src.includes('toyz-cars.jpg')) {
-                      e.target.src = `${process.env.PUBLIC_URL}/certificates/udemy-placeholder.svg`;
+                      e.target.src = assets.hackathon.placeholder;
                     }
                   }}
                   onLoad={() => console.log('Image loaded successfully!')}

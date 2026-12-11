@@ -7,6 +7,7 @@ import './Components.css';
 import './_mobile.css';
 import VideoModalPortal from './VideoModalPortal';
 import assets from '../assetsMap';
+import pub from '../utils/pub';
 
 const Home = () => {
   const [activeSlice, setActiveSlice] = React.useState(null);
@@ -478,7 +479,7 @@ MovementOffsetYaw = UKismetMathLibrary::NormalizedDeltaRotator(MovementRotation,
                     <h4>Blueprint Visuals</h4>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',justifyContent:'center',marginTop:'1rem'}}>
                       <div style={{display:'flex',flexDirection:'column',alignItems:'center',maxWidth:'400px',width:'100%'}}>
-                        <img src={process.env.PUBLIC_URL + '/unreal/EnemyBp.JPG'} alt="Enemy AI Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
+                        <img src={pub('unreal/EnemyBp.JPG')} alt="Enemy AI Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
                         <p style={{fontSize:'0.95rem',marginTop:'0.5rem',color:'#3a3a3a',textAlign:'center'}}>
                           <span style={{fontWeight:'bold',color:'#222',fontSize:'1rem'}}>Enemy AI Behavior Blueprint</span><br />
                           <span style={{fontSize:'0.9rem',color:'#444',fontWeight:'normal'}}>Behavior Tree–driven patrol switching, aggro and combat range detection via overlap spheres, attack combo montages, hit reactions with stun chance, and ragdoll death cleanup.</span>
@@ -814,7 +815,7 @@ transform.position = pos;`}</code></pre>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',justifyContent:'center',marginTop:'0.75rem'}}>
                       <div style={{display:'flex',flexDirection:'column',alignItems:'center',maxWidth:'560px',width:'100%'}}>
                         <img
-                          src={process.env.PUBLIC_URL + '/unity/BananaManSpline.JPG'}
+                          src={pub('unity/BananaManSpline.JPG')}
                           alt="Bananaman Spline Traversal"
                           style={{maxWidth:'560px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}}
                         />
@@ -1048,16 +1049,13 @@ void AEnemy::Die()
                     <h4>Blueprint Visuals</h4>
                     <div style={{display:'flex',gap:'1rem',flexWrap:'wrap',justifyContent:'center',marginTop:'1rem'}}>
                       <div style={{display:'flex',flexDirection:'column',alignItems:'center',maxWidth:'400px',width:'100%'}}>
-                        <img src={process.env.PUBLIC_URL + '/unreal/WallJumpBP.JPG'} alt="Wall Jump Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
+                        <img src={pub('unreal/EnemyBp.JPG')} alt="Enemy AI Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
                         <p style={{fontSize:'0.95rem',marginTop:'0.5rem',color:'#3a3a3a',textAlign:'center'}}>
-                          <span style={{fontWeight:'bold',color:'#222',fontSize:'1rem'}}>Wall Jump system Blueprint</span><br />
-                          <span style={{fontSize:'0.9rem',color:'#444',fontWeight:'normal'}}>Runs every Tick → checks if the character is falling.<br />
-                          Performs a Line Trace in the character’s forward direction to detect nearby walls.<br />
-                          If a wall is detected, sets a Wall Jump flag that modifies character movement.<br />
-                          Uses VInterpTo Constant to smoothly adjust velocity, giving the jump a controlled, polished arc rather than a raw velocity snap.</span>
+                          <span style={{fontWeight:'bold',color:'#222',fontSize:'1rem'}}>Enemy AI Behavior Blueprint</span><br />
+                          <span style={{fontSize:'0.9rem',color:'#444',fontWeight:'normal'}}>Behavior Tree–driven patrol switching, aggro and combat range detection via overlap spheres, attack combo montages, hit reactions with stun chance, and ragdoll death cleanup.</span>
                         </p>
                       </div>
-                      <img src={process.env.PUBLIC_URL + '/unreal/fightingbp.JPG'} alt="Fighting Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
+                      <img src={pub('unreal/fightingbp.JPG')} alt="Fighting Blueprint" style={{maxWidth:'400px',width:'100%',borderRadius:'8px',boxShadow:'0 2px 12px rgba(0,0,0,0.15)'}} />
                       <p style={{fontSize:'0.95rem',marginTop:'0.5rem',color:'#3a3a3a',textAlign:'center'}}>
                         <span style={{fontWeight:'bold',color:'#222',fontSize:'1rem'}}>Combo Attack System</span><br />
                         <span style={{fontSize:'0.9rem',color:'#444',fontWeight:'normal'}}>An Attack Event increments an Attack Counter.<br />
@@ -1068,9 +1066,6 @@ void AEnemy::Die()
                     </div>
                 </div>
               </details>
-              <div style={{marginTop:'0.5rem'}}>
-                {renderPdfLink(assets.slices?.s3?.gdd, 'View Slice 3 GDD', s3GddSize, s3PdfExists, 'slice3')}
-              </div>
             </div>
           </div>
         </section>

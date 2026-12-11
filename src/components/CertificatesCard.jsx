@@ -16,7 +16,7 @@ const certificateData = [
     id: 'cpp-ue4-unit1',
     title: 'Learn C++ For UE4',
     provider: 'Udemy',
-    image: `${process.env.PUBLIC_URL}/UdemyCertCpp.jpg`,
+    image: pub('UdemyCertCpp.jpg'),
     verifyUrl: 'https://www.udemy.com/course/learn-cpp-for-ue4-unit-1/learn/lecture/11004214?start=60#overview',
     attachments: [],
     tags: ['C++', 'Unreal Engine', 'UE4']
@@ -26,14 +26,14 @@ const certificateData = [
     title: 'Unreal Engine 5 C++ Game Development (Updated 5.6)',
     provider: 'Udemy',
     // Image stored under public/certificates
-    image: `${process.env.PUBLIC_URL}/certificates/UnrealUdemyCert.jpg`,
+    image: pub('certificates/UnrealUdemyCert.jpg'),
     verifyUrl: 'https://www.udemy.com/certificate/UC-7c7eb55a-0854-453f-b447-47426e4da82a/',
     attachments: [],
     tags: ['C++', 'Unreal Engine 5', 'UE5']
   }
 ];
 
-console.log('Certificate image path:', `${process.env.PUBLIC_URL}/UdemyCertCpp.jpg`); // Debug log
+console.log('Certificate image path:', pub('UdemyCertCpp.jpg')); // Debug log
 
 const CertificatesCard = () => {
   const [openId, setOpenId] = useState(null);
@@ -177,7 +177,7 @@ const CertificatesCard = () => {
                     onError={(e)=>{ 
                       console.log('Certificate image failed to load:', e.target.src);
                       e.currentTarget.onerror=null; 
-                      e.currentTarget.src = `${process.env.PUBLIC_URL}/certificates/udemy-placeholder.svg`; 
+                      e.currentTarget.src = pub('certificates/udemy-placeholder.svg');
                     }} 
                     style={loaded[cert.id] ? {} : {opacity:0}} 
                   />

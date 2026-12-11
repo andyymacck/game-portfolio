@@ -30,7 +30,7 @@ const Contact = () => {
     };
   }, []);
 
-  const ACCESS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || ""; // Put your key in .env as REACT_APP_WEB3FORMS_KEY
+  const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || ""; // Set VITE_WEB3FORMS_KEY in .env
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,7 +56,7 @@ const Contact = () => {
     try {
       if (!ACCESS_KEY) {
         setSubmitStatus('error');
-        setErrorDetail('Missing access key. Create .env file with REACT_APP_WEB3FORMS_KEY=your_key');
+        setErrorDetail('Missing access key. Create .env file with VITE_WEB3FORMS_KEY=your_key');
         setIsSubmitting(false);
         return;
       }
@@ -90,7 +90,7 @@ const Contact = () => {
       }
 
       // Debug log (will show in browser console only)
-      if (process.env.NODE_ENV !== 'production') {
+      if (import.meta.env.DEV) {
         // eslint-disable-next-line no-console
         console.log('Web3Forms response:', result);
       }

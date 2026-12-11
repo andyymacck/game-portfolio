@@ -6,9 +6,7 @@ Live: https://andyymacck.github.io/game-portfolio
 
 ---
 
-# Getting Started with Create React App
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Getting Started with Vite
 
 ## Available Scripts
 
@@ -16,40 +14,27 @@ In the project directory, you can run:
 
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode at `http://127.0.0.1:5500`.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the Vitest test suite once.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Creates the optimized production build in `dist/`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### `npm run preview`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Serves the production build locally for verification.
 
-### `npm run eject`
+### `npm run deploy`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Builds and publishes `dist/` to the GitHub Pages branch through `gh-pages`.
 
 ## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+You can learn more in the [Vite documentation](https://vitejs.dev/guide/).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
 
@@ -86,7 +71,7 @@ The contact form uses Web3Forms. To enable it:
 3. Replace `YOUR_REAL_WEB3FORMS_ACCESS_KEY` with the actual key:
 
 ```
-REACT_APP_WEB3FORMS_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+VITE_WEB3FORMS_KEY=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
 4. Save the file, then restart the dev server (`npm start`) or rebuild (`npm run build`).
@@ -194,7 +179,7 @@ If a clip still needs to stay >40MB, consider:
 
 The Featured "Download Game" button prefers an external GitHub Release asset URL when provided via env var, falling back to a local `public/downloads/featured-unity.7z`.
 
-- Env var: `REACT_APP_TOUCHY_RELEASE_URL`
+- Env var: `VITE_TOUCHY_RELEASE_URL`
 - Code: `src/assetsMap.js` reads this env var during build
 
 ### Create a Release and Upload Asset (PowerShell)
@@ -217,7 +202,7 @@ https://github.com/<owner>/<repo>/releases/download/touchy-v0.1.0/TouchyBuild.7z
 Build with the env var set, then deploy:
 
 ```powershell
-$env:REACT_APP_TOUCHY_RELEASE_URL = "https://github.com/<owner>/<repo>/releases/download/touchy-v0.1.0/TouchyBuild.7z"
+$env:VITE_TOUCHY_RELEASE_URL = "https://github.com/<owner>/<repo>/releases/download/touchy-v0.1.0/TouchyBuild.7z"
 npm run build
 npx gh-pages -d build --dotfiles --message "Deploy Touchy release link"
 ```
