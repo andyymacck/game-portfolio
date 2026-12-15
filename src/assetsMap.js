@@ -43,6 +43,10 @@ export default {
     // Prefer a GitHub Release asset URL when provided via env var; fallback to local 7z in public/downloads
     download: disableFeaturedDownload ? null : (touchyReleaseUrl || null)
   },
+  boomerShooter: {
+    thumb: pub('unreal/2026-12-13 16-54-00 - BoomerShooter - frame at 5m25s.jpg'),
+    video: pub('unreal/2026-12-13 16-54-00 - BoomerShooter - Trim.mp4')
+  },
   hackathon: {
     image: pub('toyz-cars.jpg'),
     placeholder: pub('certificates/udemy-placeholder.svg'),

@@ -130,6 +130,10 @@ header p {
   animation: startup 1.5s ease-out;
 }
 
+.featured-game .game-card + .game-card {
+  margin-top: 1.5rem;
+}
+
 .featured-game h2 {
   text-align: center;
   margin: 0 0 1.5rem 0;

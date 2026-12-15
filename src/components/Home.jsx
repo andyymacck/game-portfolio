@@ -15,6 +15,9 @@ const Home = () => {
   const [portal, setPortal] = React.useState({ open: false, src: '', poster: '' });
   const [showFeatured, setShowFeatured] = React.useState(false);
   const featuredVideoRef = React.useRef(null);
+  const [showBoomerShooter, setShowBoomerShooter] = React.useState(false);
+  const boomerShooterVideoRef = React.useRef(null);
+  const boomerShooterPreviewRef = React.useRef(null);
   const [showS1, setShowS1] = React.useState(false); // in-place preview for ShooterBear
   const s1VideoRef = React.useRef(null);
   const s1PreviewRef = React.useRef(null);
@@ -75,6 +78,13 @@ const Home = () => {
     // Optional: if you want to fully stop the iframe, uncomment below
     // const frame = pc?.querySelector('.game-frame');
     // if (frame) { const src = frame.getAttribute('src'); frame.setAttribute('src', src); }
+  }, []);
+  const closeBoomerShooterPreview = React.useCallback(() => {
+    setShowBoomerShooter(false);
+    try {
+      boomerShooterVideoRef.current?.pause();
+      if (boomerShooterVideoRef.current) boomerShooterVideoRef.current.currentTime = 0;
+    } catch {}
   }, []);
 
   // Close ShooterBear in-place preview if open
@@ -143,6 +153,7 @@ const Home = () => {
       });
   // Close Featured Game preview
     closeFeaturedGame();
+    closeBoomerShooterPreview();
   // Close in-place previews
     closeS1Preview();
     closeS2Preview();
@@ -157,7 +168,7 @@ const Home = () => {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [closeFeaturedGame, closeS1Preview, closeS2Preview, closeS3Preview, closeS4Preview, portal.open]);
+  }, [closeFeaturedGame, closeBoomerShooterPreview, closeS1Preview, closeS2Preview, closeS3Preview, closeS4Preview, portal.open]);
 
   // Click-outside handler: clicking the dark overlay closes any open slice modal
   React.useEffect(() => {
@@ -1072,6 +1083,234 @@ void AEnemy::Die()
         {/* Featured Game Section */}
         <section className="featured-game">
           <h2>Featured Game</h2>
+          <div className="game-card boomer-shooter-card">
+            <div className="corner-glow cg1" />
+            <div className="corner-glow cg2" />
+            <div className="game-info">
+              <h3>BoomerRPG</h3>
+              <p>
+                BoomerRPG is a single-player arena RPG made in Unreal Engine. Players take quests from an NPC in a hub, then fight enemy waves in arenas. The quests are data-driven, and the arena setup and AI are based on UE5&apos;s Shooter Variant.
+              </p>
+            </div>
+            <div className="game-preview">
+              <div
+                ref={boomerShooterPreviewRef}
+                className={`preview-container ${showBoomerShooter ? 'show-game' : ''}`}
+              >
+                <div className="thumbnail-view">
+                  <img
+                    className="game-thumbnail"
+                    src={assets.boomerShooter.thumb}
+                    alt="BoomerRPG Thumbnail"
+                  />
+                  <button
+                    className="play-preview-btn minimal"
+                    aria-label="Play BoomerRPG Preview"
+                    onMouseOver={() => SFX.play('hover')}
+                    onClick={() => {
+                      SFX.play('open');
+                      setShowBoomerShooter(true);
+                      setTimeout(() => bootFX(boomerShooterPreviewRef.current), 20);
+                      try { boomerShooterVideoRef.current?.play(); } catch {}
+                    }}
+                  >
+                    <span className="play-icon">▶</span>
+                  </button>
+                </div>
+                <div className="game-view">
+                  <video
+                    ref={boomerShooterVideoRef}
+                    className="game-frame"
+                    src={assets.boomerShooter.video}
+                    poster={assets.boomerShooter.thumb}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => bootFX(boomerShooterPreviewRef.current)}
+                    onSeeked={() => bootFX(boomerShooterPreviewRef.current)}
+                  />
+                  <button
+                    className="close-btn"
+                    onMouseOver={() => SFX.play('hover-pop')}
+                    onClick={() => {
+                      SFX.play('close');
+                      closeBoomerShooterPreview();
+                    }}
+                    aria-label="Close BoomerRPG Preview"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+            </div>
+            <details
+              className="slice-details"
+              open={openSliceDetails === 'boomer-shooter'}
+              onToggle={(e) => {
+                if (e.target.open) {
+                  setOpenSliceDetails('boomer-shooter');
+                } else if (openSliceDetails === 'boomer-shooter') {
+                  setOpenSliceDetails(null);
+                }
+                SFX.play(e.target.open ? 'click' : 'click-soft');
+              }}
+              style={{marginTop:'0.75rem'}}
+            >
+              <summary>Read More</summary>
+              <div>
+                <h4>How the Quest NPC Runs the Game</h4>
+                <p>
+                  The QuestNPC manages the game loop. Talking to it starts a quest and loads the right arena. The NPC finds that arena&apos;s WaveManager and starts the fight. When all waves are cleared, the quest is completed and the player returns to the hub.
+                </p>
+                <pre><code>{`void AQuestNPC::StartEncounterForArena(int32 ArenaIndex)
+{
+    TArray<AActor*> FoundActors;
+    UGameplayStatics::GetAllActorsOfClass(this, AWaveManager::StaticClass(), FoundActors);
+
+    for (AActor* Actor : FoundActors)
+    {
+        AWaveManager* WaveManager = Cast<AWaveManager>(Actor);
+        if (!WaveManager || !WaveManagerBelongsToArena(WaveManager, ArenaIndex)) continue;
+
+        ActiveWaveManager = WaveManager;
+        ActiveWaveManager->OnAllWavesCompleted.AddUniqueDynamic(this, &AQuestNPC::HandleCurrentQuestWavesCompleted);
+        ActiveWaveManager->StartEncounter();
+        return;
+    }
+}`}</code></pre>
+                <p>When the fight ends, the NPC completes the quest, advances the chain if needed, and returns the player to the hub.</p>
+                <pre><code>{`void AQuestNPC::HandleCurrentQuestWavesCompleted()
+{
+    if (ActiveQuestManager && CompletedQuest)
+        ActiveQuestManager->CompleteQuest(CompletedQuest);
+
+    if (bAdvanceQuestChainOnCompletion)
+        CurrentQuestIndex = CompletedQuestIndex + 1;
+
+    if (bReturnToHubOnQuestComplete && LevelStreamingManager)
+        LevelStreamingManager->ReturnToHub();
+}`}</code></pre>
+
+                <h4>Enemy Waves</h4>
+                <p>
+                  WaveManager builds a spawn queue from UWaveData, then sends enemies to random WaveSpawnPoints at a set rate. It tracks each enemy and starts the next wave when the current one is clear.
+                </p>
+                <pre><code>{`void AWaveManager::ProcessSpawnQueue()
+{
+    TSubclassOf<AActor> EnemyToSpawn = SpawnQueue[0];
+    SpawnQueue.RemoveAt(0);
+
+    int32 RandomIndex = FMath::RandRange(0, CachedSpawnPoints.Num() - 1);
+    AActor* SpawnedEnemy = GetWorld()->SpawnActor<AActor>(
+        EnemyToSpawn, CachedSpawnPoints[RandomIndex]->GetActorTransform(), SpawnParams
+    );
+
+    if (SpawnedEnemy)
+    {
+        EnemiesAlive++;
+        SpawnedEnemy->OnDestroyed.AddDynamic(this, &AWaveManager::HandleEnemyDeath);
+    }
+
+    GetWorld()->GetTimerManager().SetTimer(SpawnTimerHandle, this,
+        &AWaveManager::ProcessSpawnQueue, Waves[CurrentWaveIndex]->SpawnRate, false);
+}
+
+void AWaveManager::HandleEnemyDeath(AActor* DestroyedActor)
+{
+    EnemiesAlive--;
+    if (SpawnQueue.Num() == 0 && EnemiesAlive <= 0)
+    {
+        OnWaveCleared.Broadcast();
+        PrepareNextWave();
+    }
+}`}</code></pre>
+
+                <h4>Loading Arenas</h4>
+                <p>
+                  The game fades out before loading an arena. Once the new arena is ready, it moves the player to the start and unloads the previous arena.
+                </p>
+                <pre><code>{`void ALevelStreamingManager::SwitchToArenaByIndex(int32 ArenaIndex)
+{
+    PendingArenaIndex = ArenaIndex;
+    BeginTransitionFadeOut();
+
+    if (bUseCameraFade && FadeOutDuration > 0.0f)
+        GetWorld()->GetTimerManager().SetTimer(
+            PendingLoadTimerHandle, this,
+            &ALevelStreamingManager::StartPendingArenaLoad,
+            FadeOutDuration, false
+        );
+    else
+        StartPendingArenaLoad();
+}
+
+void ALevelStreamingManager::HandleArenaLoaded()
+{
+    const int32 PreviousArenaIndex = CurrentArenaIndex;
+    CurrentArenaIndex = PendingArenaIndex;
+    PendingArenaIndex = INDEX_NONE;
+
+    if (bTeleportPlayerOnArenaLoaded)
+        TeleportPlayerToArenaStart(CurrentArenaIndex);
+
+    if (IsValidArenaIndex(PreviousArenaIndex))
+        UGameplayStatics::UnloadStreamLevel(this, ArenaLevelNames[PreviousArenaIndex], LatentInfo, false);
+
+    OnArenaLoaded.Broadcast(CurrentArenaIndex);
+    ScheduleTransitionFadeIn();
+}`}</code></pre>
+
+                <h4>Quest Goals</h4>
+                <p>
+                  QuestManagerComponent tracks kill, collect, interact, and location goals. It completes the quest once all goals are met.
+                </p>
+                <pre><code>{`void UQuestManagerComponent::AdvanceObjective(EQuestObjectiveType Type, FName TargetID, int32 Amount)
+{
+    for (FActiveQuest& Q : ActiveQuests)
+    {
+        for (int32 i = 0; i < Q.QuestData->Objectives.Num(); i++)
+        {
+            const auto& Obj = Q.QuestData->Objectives[i];
+            if (Obj.Type != Type || Obj.TargetID != TargetID) continue;
+
+            Q.CurrentCounts[i] = FMath::Min(Q.CurrentCounts[i] + Amount, Obj.TargetAmount);
+
+            bool bAllDone = true;
+            for (int32 j = 0; j < Q.CurrentCounts.Num(); j++)
+            {
+                if (Q.CurrentCounts[j] < Q.QuestData->Objectives[j].TargetAmount)
+                { bAllDone = false; break; }
+            }
+
+            if (bAllDone) { CompleteQuest(Q.QuestData); return; }
+        }
+    }
+}`}</code></pre>
+
+                <h4>Talking to the Quest NPC</h4>
+                <p>
+                  A simple Unreal interface handles interactions with the world. The QuestNPC checks the quest status and offers a new quest, gives a reward, or reminds the player to finish an active quest.
+                </p>
+                <pre><code>{`void AQuestNPC::Interact_Implementation(APawn* InstigatorPawn)
+{
+    UQuestData* CurrentQuest = QuestChain[CurrentQuestIndex];
+
+    if (Manager->IsQuestCompleted(CurrentQuest))
+    {
+        // Show reward widget, unlock mouse
+    }
+    else if (!Manager->IsQuestActive(CurrentQuest))
+    {
+        // Show dialogue widget and hand out quest
+    }
+    else
+    {
+        // Remind player to survive the arena
+    }
+}`}</code></pre>
+              </div>
+            </details>
+          </div>
           <div className="game-card">
             <div className="corner-glow cg1" />
             <div className="corner-glow cg2" />
